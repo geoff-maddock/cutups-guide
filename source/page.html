@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cutups, the guide</title>
+<meta name="claude:search" content="Third illustrated DJ CV for Cutups, a Pittsburgh DJ, laid out as the printed guide to an old dungeon game: dithered monsters and idols lit by the cursor, a residency shrine, a descent through 31 years of gigs, a map of out-of-town gigs, photos, searchable tracklists, a full gig log and a mix player that stays open while you scroll.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400&family=Caprasimo&family=Grenze+Gotisch:wght@400..800&family=Jacquard+24&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="tz" class="jaws out boot" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+<nav aria-label="Sections">{{NAV}}</nav>
+<div id="all">
+<header id="top"><div class="cov bd chain">
+
+<h1><canvas class="logo" data-fx="logo" data-a="1.9" data-k=".42" data-z="1.3" role="img" aria-label="Cutups"></canvas></h1>
+<p class="sub">Every DJ set and performance,<br>April 1996 to now</p>
+<div class="scene"><canvas data-fx="hero" data-px="2" data-cy=".62" data-lx="0" data-ly=".5" data-z="-1.0" data-a="2.5" data-k=".5" data-lim=".95" role="img" aria-label="A horned knight in headphones plays two turntables on a stone altar in a hall of speakers, holding up a giant pair of scissors, with a crowd of goblins below"></canvas></div>
+<button class="strip" id="gen" aria-label="Genres Cutups plays. Click for another pair"><span></span><em>to</em><span></span></button>
+<div class="seal"><b>{{TOTAL}}</b>gigs played</div>
+<button class="by" data-play="phantasmagorie-illusions-xxiv" data-l="Play the latest mix">Play the latest mix</button></div></header>
+<main>
+<section id="bio" class="bone"><i class="jaw" aria-hidden="true"></i><h2 class="band">The DJ</h2><div class="w cls">
+<div class="fig bd thornp"><canvas data-fx="sel" data-ink="paper" data-a="1.2" data-k=".75" data-lx="-.6" data-ly=".7" data-z="1.4" role="img" aria-label="A hooded skeleton in headphones with giant scissors, a lantern and a crate of records on its back"></canvas></div>
+<div class="desc"><div class="who bd thornp"><img src="i/me.webp" width="667" height="667" alt="Cutups smiling behind a mixer covered in bright patch cables"><div><p class="big">Playing records at people since 1996.</p><p>Born and raised in Pittsburgh, from Observatory Hill on the North Side. The name comes from the cut-up technique of the Dadaists, Brion Gysin and William S. Burroughs. The sets move between jungle, breakcore, hardcore, dubstep, footwork, industrial, EBM, darkwave and 80s.</p></div></div>
+<div class="next bd chainn" id="next"><b>Next: Saturday, January 9, 2027</b><button data-id="2027-01-09">A Midnight Dreary</button> at Poetry Lounge, Millvale, with Cryptid Yinzer and Atropy. Free.</div>
+<ul class="inv">{{ITEMS}}</ul></div>
+<div class="stats"><h3>Sets by night</h3><ul>{{STATS}}</ul></div></div></section>
+<section id="nights" class="dark"><h2 class="inset"><span>Residencies</span></h2><div class="w pit"><p class="lead">Every night that kept coming back has an idol. Fight one on the beat, with the scissors, and its record goes in your crate.</p><div id="crate"><div class="slots">{{SLOTS}}</div><p id="crn" role="status"></p><button class="btn" id="rave" hidden>Throw the rave</button></div></div><div class="gods">{{GODS}}</div></section>
+<div class="spine" aria-hidden="true"></div>
+<section id="years" class="dark"><div class="lurk" aria-hidden="true"></div><div class="w"><h2 class="col">31 years down</h2><p class="lead">One lit room for every gig, deepest is newest. Pick a room to open that night, or a year to see all of it.</p>
+<div class="key" role="group" aria-label="Light only one night">{{KEY}}</div>
+<div class="dice"><button id="dice" aria-label="Roll the dice for a random gig"><i></i><i></i><b>Roll for a gig</b></button><p id="dr" role="status"></p></div>
+<div id="desc" class="bd stone" data-on="">{{FLOORS}}<div id="tip" hidden></div></div></div></section>
+<div class="hands" aria-hidden="true"></div><section id="photos" class="dark oss"><h2 class="inset"><span>Photos</span></h2><div class="w ph"><div class="mach"><button class="hole" id="fs0" aria-label="See this photo full size"><img id="fsi" alt=""></button><canvas class="fr" data-fx="frame" data-ink="lime" data-a="1.7" data-k=".5" aria-hidden="true"></canvas><p class="plate" id="fsc"></p><button class="cw cwl" id="fp" aria-label="Previous photo">‹</button><button class="cw cwr" id="fn" aria-label="Next photo">›</button></div>
+<p class="lead">{{NP}} photos from gigs Cutups played. Pick one to see it full size and find out which night it was.</p><ul class="wall">{{WALL}}</ul></div></section>
+<section id="lists" class="bone"><i class="jaw" aria-hidden="true"></i><h2 class="band">Tracklists</h2><div class="w"><p class="lead">{{PLAYS}} tracks, from 306 gigs with a saved set list and {{NM}} recorded mixes. These are the most played artists. Pick one to see every night they got played.</p>
+<ul class="mons bd bonep">{{TOP}}</ul>
+<div class="brow"><div class="pick"><div class="tabs" role="group" aria-label="Which tracklists"><button data-tab="all" aria-pressed="true">All</button><button data-tab="gig" aria-pressed="false">Gigs</button><button data-tab="mix" aria-pressed="false">Mixes</button></div><label>Artist, track or night<input id="tq" type="search" autocomplete="off" placeholder="Try Aphex Twin"></label><p id="tc" role="status">Loading tracklists…</p><ul id="tl" tabindex="-1"></ul></div>
+<div class="sheetw bd stone"><article class="sheet" id="sheet" tabindex="-1" aria-live="polite"><p>Pick a night or a mix.</p></article></div></div></div></section>
+<section id="away"><div class="mapw"><div class="map"><img src="i/map.webp" width="1400" height="880" alt="Map of towns as yellow islands in a black swamp" loading="lazy"><h2>Out of town</h2><p class="lead">{{AWAY}} gigs outside Pittsburgh. The furthest was Brussels in May 2008, for Breakcore Gives Me Wood. Not to scale.</p>{{CITIES}}</div></div><div class="w"><div id="cp" class="bd boney" aria-live="polite"></div></div></section>
+<section id="bill" class="dark"><div class="lurk" aria-hidden="true"></div><div class="w"><div class="peek" aria-hidden="true">{{PEEK}}</div><div class="red bd worm"><h2>Also on the bill</h2><p class="lead">Some of the {{NG}} names from the line-ups. Pick one to open the night it happened.</p><ul>{{BILLS}}</ul></div></div></section>
+<section id="log" class="bone"><i class="jaw" aria-hidden="true"></i><h2 class="band">Every gig</h2><div class="w"><p class="lead">Only nights with a DJ set or performance. Shows promoted without playing are left out.</p>
+<form id="f"><label>Search<input id="q" type="search" placeholder="Artist, night, room or city" autocomplete="off"></label><label>Night<select id="fk"><option value="">All nights</option>{{KOPT}}</select></label><label>Year<select id="fy"><option value="">All years</option>{{YOPT}}</select></label><label class="ck"><input id="fs" type="checkbox">Has a tracklist</label><button type="button" class="btn" id="clr">Clear</button></form>
+<p id="cnt" role="status">Loading the gig log…</p><div id="rows"></div><button class="btn" id="more" hidden>Show more</button></div></section>
+</main>
+<footer><canvas class="fire" data-fx="fire" data-px="2" data-cy=".75" data-lx=".05" data-ly="-.15" data-z="-2.5" data-a="2.1" data-k=".20" data-lim=".5" role="img" aria-label="A hooded figure in headphones warms a hand at a fire of burning records in a dark forest"></canvas><div class="w"><p class="feed"><button class="btn" id="feed">Throw a record on the fire</button> <span id="fed" role="status"></span></p><h2>Need a DJ?</h2><ul><li><a href="https://linktr.ee/cutups">Linktree</a></li><li><a href="https://geoffreymaddock.com/audio/">Off-Grid mixes</a></li><li><a href="https://soundcloud.com/cutups">SoundCloud</a></li><li><a href="https://www.mixcloud.com/cutups/">Mixcloud</a></li><li><a href="https://blog.cutupsmethod.com">Blog</a></li><li><a href="https://arcane.city/entities/cutups">Arcane City</a></li></ul>
+<p class="fine">Gigs come from the Cutups’ Method show list, Arcane City listings, saved set lists and crew records. 49 more events on the old show list don’t say whether there was a set, so they aren’t counted. The art was drawn for this page.</p></div></footer>
+</div>
+<dialog id="lb" aria-label="Photo"><button class="x" id="lx">Close</button><button class="ar" id="lp" aria-label="Previous photo">‹</button><figure><div class="lif bd bone_"><img id="li" alt=""></div><figcaption id="lc"></figcaption></figure><button class="ar" id="ln" aria-label="Next photo">›</button></dialog>
+<dialog id="fi" class="fi" aria-labelledby="fnm"><div class="fbox"><div class="ftop"><div><h2 id="fnm"></h2><p id="fv"></p></div><button id="fmu" aria-pressed="false">Sound on</button><button id="fx">Run away</button></div>
+<div id="fh" role="progressbar" aria-label="Idol health" aria-valuemin="0" aria-valuemax="24" aria-valuenow="24"><i></i></div>
+<div id="fst"><div class="far"><canvas id="fm" data-fx="idLAZER" data-ink="rust" data-ly=".7" aria-hidden="true"></canvas></div><div id="fcd" role="img" aria-label="5 candles left"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="fc"><canvas id="lane" aria-hidden="true"></canvas></div><div id="fw" hidden></div><p id="fl" role="status"></p><div class="fb"><button id="fgo">Start the fight</button><button id="fcut" hidden>Cut</button></div></div></dialog>
+<button id="po" aria-label="Open the mix player"><canvas data-fx="it-lantern" aria-hidden="true"></canvas><b>Mixes</b></button>
+<div id="pl" role="region" aria-label="Mix player" hidden><div id="ps" hidden></div>
+<div class="bar"><canvas class="ms" data-fx="mon0" aria-hidden="true"></canvas><img id="pi" alt="" width="64" height="64"><div class="wh"><b id="pt"></b><button id="pn" title="See the tracklist"></button></div>
+<div class="ctl"><button id="pv" aria-label="Previous track">⏮&#xFE0E;</button><button id="pp" aria-label="Play">▶&#xFE0E;</button><button id="px" aria-label="Next track">⏭&#xFE0E;</button></div>
+<div class="sk" id="skb"><div class="wv" id="pw" aria-hidden="true"></div><input id="pr" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the mix"><span id="pm">0:00</span><output id="ph" hidden></output></div>
+<label class="vol">Volume<input id="vo" type="range" min="0" max="100" value="90"></label>
+<div class="ends"><button id="pl2" aria-expanded="false">Tracklist</button><button id="pq" aria-expanded="false">All mixes</button><button id="pk" aria-label="Close the player">Close</button></div></div></div>
+<script>window.D={{DATA}}</script><script src="fx.js"></script><script src="trans.js"></script><script src="app.js"></script><script src="games.js"></script></body></html>

@@ -1,0 +1,15 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const w=+process.argv[2],b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-certificate-errors'],proxy:{server:process.env.HTTPS_PROXY,bypass:'127.0.0.1'}}),p=await b.newPage({viewport:{width:w,height:820}});p.on('pageerror',e=>console.log('ERR',e.message));p.setDefaultTimeout(6000);const W=t=>p.waitForTimeout(t),S=n=>p.screenshot({path:`q${w}-${n}.png`});
+await p.goto('http://127.0.0.1:8127/');await W(1200);console.log('boot gone',await p.evaluate(()=>getComputedStyle(document.getElementById('tz')).visibility));
+/* hold each cover at a fixed point of its in phase */
+const at=f=>p.evaluate(f=>{document.getElementById('tz').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=(a.effect.getTiming().duration)*f})},f);
+for(const k of['jaws','gate','iris','hand','snip','wipe'])for(const f of[1]){await p.evaluate(k=>document.getElementById('tz').className=k+' in',k);await at(f);await S(k+'1');}
+await p.evaluate(()=>document.getElementById('tz').className='');
+/* real jumps land in the right place and uncover */
+for(const h of['log','nights','years','photos','lists','away','bill','bio','top']){await p.evaluate(h=>document.querySelector(`nav a[href="#${h}"]`).click(),h);await W(1150);const r=await p.evaluate(h=>[Math.round(document.getElementById(h).getBoundingClientRect().top),document.getElementById('tz').className,document.querySelector('nav [aria-current]')?.hash],h);console.log(Math.abs(r[0])<70&&r[1]===''&&r[2]==='#'+h?'ok':'FAIL',h,r.join(' '))}
+/* two quick jumps: the last one wins */
+await p.evaluate(()=>{const c=h=>document.querySelector(`nav a[href="#${h}"]`).click();c('log');setTimeout(()=>c('years'),120)});await W(1300);console.log('last wins',await p.evaluate(()=>Math.round(document.getElementById('years').getBoundingClientRect().top)));
+/* photo and tracklist slices */
+await p.evaluate(()=>document.querySelector('.mach').scrollIntoView({behavior:'instant',block:'center'}));await W(900);await p.evaluate(()=>document.getElementById('fn').click());await W(170);await S('cutphoto');await W(900);console.log('strips left',await p.evaluate(()=>document.querySelectorAll('.cutv').length));
+await p.evaluate(()=>document.querySelector('.brow').scrollIntoView({behavior:'instant'}));await W(300);await p.evaluate(()=>document.querySelectorAll('#tl button')[6].click());await W(170);await S('cutsheet');await W(900);console.log('strips left',await p.evaluate(()=>document.querySelectorAll('.cutv').length));
+/* nothing stays hidden after scrolling through */
+const H=await p.evaluate(()=>document.body.scrollHeight);for(let y=0;y<H;y+=700){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await W(45)}console.log('still hidden',await p.evaluate(()=>[...document.querySelectorAll('.rv:not(.in)')].filter(e=>e.offsetWidth).length));await b.close()})().catch(e=>{console.log('DIED',e.message.slice(0,300));process.exit(1)})
