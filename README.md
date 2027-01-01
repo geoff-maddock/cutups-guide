@@ -11,6 +11,7 @@ The DJ CV of Cutups, a Pittsburgh DJ, laid out as the guide to an old dungeon ga
 - `index.html`, `style.css`, `app.js`: the page, the gig log, the tracklists and the mix player
 - `fx.js`: lights the pixel figures live, so the cursor works as a lamp
 - `games.js`: idol fights, dice, the fire and the rave
+- `alive.js`: the logo whose letters crawl off, and the DJs who melt into each other
 - `trans.js`: the jaws, gates and other transitions
 - `gigs.json`, `sets.json`, `mixes.json`: the data
 - `g/`, `i/`, `s/`: figures, pictures and photos, and still versions for browsers without WebGL

@@ -44,7 +44,7 @@ sub=dict(SLOTS="".join(f'<button data-fight="{k}" aria-label="{E(n)}"><img src="
  DATA=json.dumps(dict(PH=PH,CT=CT),separators=(',',':'),ensure_ascii=False).replace('<','\\u003c'),KOPT=''.join(f'<option value="{k}">{E(n)}</option>' for k,_,n,_,_ in CR),YOPT=''.join(f'<option>{y}</option>' for y in range(2027,1995,-1)))
 for k,v in sub.items():t=t.replace('{{'+k+'}}',str(v))
 assert '{{' not in t,re.findall(r'\{\{[^}]*',t)
-open('site/index.html','w').write(t);used=set(re.findall(r'data-fx="([\w-]+)"',t));M=json.load(open('meta.json'))
+open('site/index.html','w').write(t);M=json.load(open('meta.json'));used=set(re.findall(r'data-fx="([\w-]+)"',t))|{k for k in M if re.fullmatch(r'l[0-5]-\d|w[01]-[uc]\d|h[0-5]',k)}
 open('site/fx.js','w').write(open('fx.src.js').read().replace('{{META}}',json.dumps({k:v for k,v in M.items() if k in used},separators=(',',':'))))
 for f in glob.glob('site/g/*.webp'):
     if os.path.basename(f)[:-5] not in used:print('unused',f)

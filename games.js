@@ -90,7 +90,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fight],[da
  i.animate([{transform:`translate(${x+q.width*.3}px,${y+150}px) scale(1) rotate(0)`},{transform:`translate(${x+q.width*.12}px,${y-170}px) scale(.8) rotate(240deg)`,offset:.55},{transform:`translate(${x}px,${y}px) scale(.3) rotate(500deg)`}],{duration:760,easing:'cubic-bezier(.3,.3,.6,1)'}).onfinish=done}}
 
 /* the rave: everything dances and changes ink, slowly enough to be safe on the eyes */
-let raving=false,ri=0;function rave(on){raving=on;document.body.classList.toggle('rave',on);$('rave').textContent=on?'Stop the rave':'Throw the rave';clearInterval(ri);const C=FX.all.filter(o=>/^(id|mon|logo|arch)/.test(o.n)&&o.c!==$('fm'));
+let raving=false,ri=0;function rave(on){raving=on;document.body.classList.toggle('rave',on);$('rave').textContent=on?'Stop the rave':'Throw the rave';clearInterval(ri);const C=FX.all.filter(o=>/^(id|mon|l\d-|w\d-|arch)/.test(o.n)&&o.c!==$('fm'));
  if(on){for(const o of C)o.p0=o.p0||o.p;if(!P.playing())P.play();const I=['lime','teal','rust','amber','plum','night'];const go=()=>{for(const o of C)if(o.v)o.p=rnd(I)};go();ri=setInterval(go,still?6000:960)}else for(const o of C)if(o.p0)o.p=o.p0}
 shelf();P.fight=()=>S&&{...S,now:clock()};
 
